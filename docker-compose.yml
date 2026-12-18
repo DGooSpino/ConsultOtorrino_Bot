@@ -1,0 +1,22 @@
+services:
+  whatsapp_bot:
+    build: .
+    container_name: orl_whatsapp_bot
+    command: uvicorn whatsapp_bot:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+
+  streamlit_app:
+    build: .
+    container_name: orl_streamlit_panel
+    command: streamlit run app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    env_file:
+      - .env
